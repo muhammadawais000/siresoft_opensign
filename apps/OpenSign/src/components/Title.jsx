@@ -71,8 +71,7 @@ export default function Title() {
       window.removeEventListener("storage", updateBrand);
     };
   }, []);
-  const appName =
-    "OpenSign™";
+  const appName = "SireSoft-OpenSign";
   const logo = localStorage.getItem("favicon");
   const { metaDescription, themeColor, backgroundColor } = getBrowserMetadata();
   const prefix = useMemo(
@@ -80,7 +79,7 @@ export default function Title() {
     [pathname, state?.title]
   );
   const title = useMemo(
-    () => (prefix ? `${t(prefix)} - ${appName}` : appName),
+    () => (prefix ? `${appName} | ${t(prefix)}` : appName),
     [t, prefix, appName]
   );
   const manifestUrl = useManifestUrl(
