@@ -67,6 +67,8 @@
   "docs": "Documenti",
   "session-expired": "La tua sessione è scaduta.",
   "public-profile-help": "Questo è il tuo URL pubblico. Copialo o condividilo con il firmatario, e potrai visualizzare tutti i tuoi modelli pubblici.",
+  "sign-in-to": "Accedi a {{appName}}",
+  "create-your-account": "Crea il tuo account",
   "welcome": "Bentornato!",
   "sign-documents": "Firma i documenti.",
   "securely-simply": "In modo sicuro. Semplice.",

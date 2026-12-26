@@ -5,6 +5,7 @@ import axios from "axios";
 import { NavLink, useNavigate, useLocation } from "react-router";
 import ModalUi from "../primitives/ModalUi";
 import {
+  AUTH_APP_NAME,
   emailRegex,
 } from "../constant/const";
 import Alert from "../primitives/Alert";
@@ -18,7 +19,7 @@ import {
 } from "../constant/Utils";
 import Loader from "../primitives/Loader";
 import { useTranslation } from "react-i18next";
-import SelectLanguage from "../components/pdf/SelectLanguage";
+import AuthLayout from "../components/AuthLayout";
 
 function Login() {
   const appName =
@@ -41,7 +42,6 @@ function Login() {
     Destination: ""
   });
   const [isModal, setIsModal] = useState(false);
-  const [image, setImage] = useState();
   const [errMsg, setErrMsg] = useState();
   useEffect(() => {
     handleUserExist();
@@ -82,11 +82,6 @@ function Login() {
       app?.user === "not_exist"
     ) {
       navigate("/addadmin");
-    }
-    if (app?.logo) {
-      setImage(app?.logo);
-    } else {
-      setImage(appInfo?.applogo || undefined);
     }
     dispatch(fetchAppInfo());
     if (localStorage.getItem("accesstoken")) {
@@ -441,179 +436,79 @@ function Login() {
         </div>
       )}
       {appInfo && appInfo.appId ? (
-        <div className="os-login-root">
-          <div className="os-login-shell">
-            <aside className="os-login-rail" aria-hidden="true">
-              <div className="os-rail-copy">
-                <h2>
-                  <span>{t("sign-documents")}</span>
-                  <span>{t("securely-simply")}</span>
-                </h2>
-                <p>{t("login-hero-description")}</p>
-              </div>
-              <div className="os-signing-art" aria-hidden="true">
-                <div className="os-signing-orbit" />
-                <div className="os-signing-back-page" />
-                <div className="os-signing-document">
-                  <span className="os-document-line os-document-line-short" />
-                  <span className="os-document-line os-document-line-medium" />
-                  <span className="os-document-line" />
-                  <span className="os-document-line" />
-                  <span className="os-document-line os-document-line-medium" />
-                  <svg
-                    className="os-document-signature"
-                    viewBox="0 0 160 46"
-                    fill="none"
-                  >
-                    <path
-                      d="M8 34c15-3 18-21 25-22 8-1-5 26 2 27 7 1 17-29 22-27 4 2-9 26-2 27 6 1 15-19 21-20 5-1-3 15 3 17 7 2 16-13 24-13 6 0 7 7 15 7 8 0 15-7 24-7"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
-                <div className="os-signing-pen" />
-                <div className="os-signing-shield">
-                  <svg viewBox="0 0 64 72" fill="none">
-                    <path
-                      d="M32 4 57 13v20c0 16-10 27-25 35C17 60 7 49 7 33V13L32 4Z"
-                      fill="#2F6FDE"
-                      stroke="#A9D0FF"
-                      strokeWidth="4"
-                    />
-                    <rect
-                      x="23"
-                      y="31"
-                      width="18"
-                      height="15"
-                      rx="3"
-                      fill="white"
-                    />
-                    <path
-                      d="M27 31v-5a5 5 0 0 1 10 0v5"
-                      stroke="white"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="32" cy="38" r="2" fill="#2F6FDE" />
-                  </svg>
-                </div>
-                <div className="os-signing-check">
-                  <i className="fa-solid fa-check" />
-                </div>
-              </div>
-            </aside>
-            <div
-              aria-labelledby="loginHeading"
-              role="region"
-              className="os-login-panel"
+        <>
+          <AuthLayout
+            title={t("sign-in-to", { appName: AUTH_APP_NAME })}
+            subtitle={t("Login-to-your-account")}
+          >
+            <form
+              className="os-auth-form"
+              onSubmit={handleLoginBtn}
+              aria-label="Login Form"
             >
-              <div className="os-login-panel-inner">
-                <div className="os-login-brandbar">
-                  {image && (
-                    <img src={image} className="object-contain" alt="applogo" />
-                  )}
-                </div>
-                <div className="os-login-content-grid">
-                  <div className="os-login-form-column">
-                    <form onSubmit={handleLoginBtn} aria-label="Login Form">
-                      <h1 id="loginHeading">{t("welcome")}</h1>
-                      <fieldset>
-                        <legend>{t("Login-to-your-account")}</legend>
-                        <div
-                          id="login-region-panel"
-                          className="os-login-fields"
-                        >
-                          <label className="block text-xs" htmlFor="email">
-                            {t("email")}
-                          </label>
-                          <input
-                            id="email"
-                            type="email"
-                            className="op-input op-input-bordered op-input-sm hover:border-base-content w-full text-xs"
-                            name="email"
-                            autoComplete="username"
-                            value={state.email}
-                            onChange={handleChange}
-                            required
-                            onInvalid={(e) =>
-                              e.target.setCustomValidity(t("input-required"))
-                            }
-                            onInput={(e) => e.target.setCustomValidity("")}
-                          />
-                          <hr className="my-1 border-none" />
-                              <label
-                                className="block text-xs"
-                                htmlFor="password"
-                              >
-                                {t("password")}
-                              </label>
-                              <div className="relative">
-                                <input
-                                  id="password"
-                                  type={
-                                    state.passwordVisible ? "text" : "password"
-                                  }
-                                  className="op-input op-input-bordered op-input-sm hover:border-base-content w-full text-xs"
-                                  name="password"
-                                  value={state.password}
-                                  autoComplete="current-password"
-                                  onChange={handleChange}
-                                  onInvalid={(e) =>
-                                    e.target.setCustomValidity(
-                                      t("input-required")
-                                    )
-                                  }
-                                  onInput={(e) =>
-                                    e.target.setCustomValidity("")
-                                  }
-                                  required
-                                />
-                                <button
-                                  type="button"
-                                  aria-label={t("toggle-password-visibility")}
-                                  className="absolute top-[50%] right-[10px] flex min-h-[44px] min-w-[44px] -translate-y-[50%] items-center justify-center border-0 bg-transparent p-0 text-base-content"
-                                  onClick={togglePasswordVisibility}
-                                >
-                                  {state.passwordVisible ? (
-                                    <i className="fa-light fa-eye-slash text-xs pb-1" /> // Close eye icon
-                                  ) : (
-                                    <i className="fa-light fa-eye text-xs pb-1 " /> // Open eye icon
-                                  )}
-                                </button>
-                              </div>
-                            <div className="relative mt-1">
-                              <NavLink
-                                to="/forgetpassword"
-                                className="text-[13px] op-link op-link-primary underline-offset-1 ml-1"
-                              >
-                                {t("forgot-password")}?
-                              </NavLink>
-                            </div>
-                          <div className="os-login-actions text-center text-xs font-bold">
-                            <button
-                              type="submit"
-                              className="op-btn op-btn-primary"
-                              disabled={state.loading}
-                            >
-                              {state.loading ? t("loading") : t("login")}
-                            </button>
-                          </div>
-                        </div>
-                      </fieldset>
-                    </form>
-                  </div>
-                </div>
+              <div>
+                <label htmlFor="email">{t("email")}</label>
+                <input
+                  id="email"
+                  type="email"
+                  className="os-auth-input"
+                  name="email"
+                  autoComplete="username"
+                  placeholder="you@company.com"
+                  value={state.email}
+                  onChange={handleChange}
+                  required
+                  onInvalid={(e) =>
+                    e.target.setCustomValidity(t("input-required"))
+                  }
+                  onInput={(e) => e.target.setCustomValidity("")}
+                />
               </div>
-              <div className="os-login-language">
-                <SelectLanguage />
+              <div>
+                <label htmlFor="password">{t("password")}</label>
+                <div className="relative">
+                  <input
+                    id="password"
+                    type={state.passwordVisible ? "text" : "password"}
+                    className="os-auth-input os-auth-input-password"
+                    name="password"
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    value={state.password}
+                    onChange={handleChange}
+                    onInvalid={(e) =>
+                      e.target.setCustomValidity(t("input-required"))
+                    }
+                    onInput={(e) => e.target.setCustomValidity("")}
+                    required
+                  />
+                  <button
+                    type="button"
+                    aria-label={t("toggle-password-visibility")}
+                    className="os-auth-eye"
+                    onClick={togglePasswordVisibility}
+                  >
+                    <i
+                      className={`fa-light ${state.passwordVisible ? "fa-eye-slash" : "fa-eye"}`}
+                    />
+                  </button>
+                </div>
+                <NavLink to="/forgetpassword" className="os-auth-forgot">
+                  {t("forgot-password")}?
+                </NavLink>
               </div>
-              {state.alertMsg && (
-                <Alert type={state.alertType}>{state.alertMsg}</Alert>
-              )}
-            </div>
-          </div>
+              <button
+                type="submit"
+                className="os-auth-btn"
+                disabled={state.loading}
+              >
+                {state.loading ? t("loading") : t("login")}
+              </button>
+            </form>
+          </AuthLayout>
+          {state.alertMsg && (
+            <Alert type={state.alertType}>{state.alertMsg}</Alert>
+          )}
           <ModalUi
             isOpen={isModal}
             title={t("additional-info")}
@@ -692,7 +587,7 @@ function Login() {
               </div>
             </form>
           </ModalUi>
-        </div>
+        </>
       ) : (
         <div
           aria-live="assertive"

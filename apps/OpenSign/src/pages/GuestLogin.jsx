@@ -10,7 +10,7 @@ import {
   saveLanguageInLocal
 } from "../constant/Utils";
 import useOtpLockout from "../hook/useOtpLockout";
-import logo from "../assets/images/logo.png";
+import logo from "../assets/images/siresoft-logo.png";
 import { appInfo } from "../constant/appinfo";
 import Parse from "parse";
 import { useTranslation } from "react-i18next";

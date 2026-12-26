@@ -67,6 +67,8 @@
   "docs": "Dokumente",
   "session-expired": "Ihre Sitzung ist abgelaufen.",
   "public-profile-help": "Dies ist Ihre öffentliche URL. Kopieren oder teilen Sie sie mit dem Unterzeichner, und Sie können alle öffentlich eingestellten Vorlagen sehen.",
+  "sign-in-to": "Bei {{appName}} anmelden",
+  "create-your-account": "Erstellen Sie Ihr Konto",
   "welcome": "Willkommen zurück!",
   "sign-documents": "Dokumente unterschreiben.",
   "securely-simply": "Sicher. Einfach.",

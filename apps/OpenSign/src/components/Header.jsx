@@ -162,6 +162,12 @@ const Header = ({ isConsole, setIsLoggingOut }) => {
                   alt="logo"
                 />
               )}
+              <span className="os-shell-brand-text">
+                <span className="os-shell-brand-name">SireSoft</span>
+                <span className="os-shell-brand-tagline">
+                  Leader In Innovation
+                </span>
+              </span>
             </button>
           </div>
         </div>

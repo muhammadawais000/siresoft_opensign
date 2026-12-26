@@ -67,6 +67,8 @@
   "session-expired": "Votre session a expiré.",
   "user": "Utilisateur",
   "public-profile-help": "Il s'agit de votre URL publique. Copiez-le ou partagez-le avec le signataire et vous pourrez voir tous vos modèles définis publiquement.",
+  "sign-in-to": "Connectez-vous à {{appName}}",
+  "create-your-account": "Créez votre compte",
   "welcome": "Content de te revoir!",
   "sign-documents": "Signez des documents.",
   "securely-simply": "En toute sécurité. En toute simplicité.",

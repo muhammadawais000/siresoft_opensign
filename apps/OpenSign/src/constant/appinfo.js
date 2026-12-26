@@ -1,4 +1,4 @@
-import logo from "../assets/images/logo.png";
+import logo from "../assets/images/siresoft-logo.png";
 import { getEnv } from "./Utils";
 import { getRuntimeConfig } from "./runtimeConfig";
 import { hasExplicitRuntimeConfig } from "./deploymentRuntime";

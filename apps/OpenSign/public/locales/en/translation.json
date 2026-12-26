@@ -67,6 +67,8 @@
   "docs": "Docs",
   "session-expired": "Your session has expired.",
   "public-profile-help": "This is your public URL. Copy or share it with the signer, and you will be able to see all your publicly set templates.",
+  "sign-in-to": "Sign in to {{appName}}",
+  "create-your-account": "Create your account",
   "welcome": "Welcome back!",
   "sign-documents": "Sign documents.",
   "securely-simply": "Securely. Simply.",

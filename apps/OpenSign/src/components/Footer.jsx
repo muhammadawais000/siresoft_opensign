@@ -4,8 +4,8 @@ import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { getRuntimeConfig } from "../constant/runtimeConfig";
 const Footer = () => {
-  const { brandKey, productName: appName } = getRuntimeConfig();
-  const isOpenSign = brandKey === "opensign";
+  const { brandKey, productName } = getRuntimeConfig();
+  const appName = brandKey === "opensign" ? "LoneGroup" : productName;
   const { t } = useTranslation();
   const [showButton, setShowButton] = useState(false);
   const [version, setVersion] = useState("");
@@ -59,33 +59,15 @@ const Footer = () => {
 
   const normalizedVersion = typeof version === "string" ? version.trim() : "";
   const displayVersion = normalizedVersion || Package.version;
-  const releaseTag = displayVersion.startsWith("v")
-    ? displayVersion
-    : `v${displayVersion}`;
-  const releaseUrl = `https://github.com/OpenSignLabs/OpenSign/releases/tag/${releaseTag}`;
-  const versionLabel = (
-    <>
-      {appName} ( {t("version")}: {displayVersion})
-    </>
-  );
   return (
     <>
       <footer className="op-footer op-footer-center py-3 bg-base-300 text-base-content text-center text-[13px]">
         <aside>
           <p>
             {t("all-right")} &copy; {new Date().getFullYear()} &nbsp;
-            {isOpenSign ? (
-              <a
-                href={releaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline cursor-pointer"
-              >
-                {versionLabel}
-              </a>
-            ) : (
-              <span>{versionLabel}</span>
-            )}
+            <span>
+              {appName} ( {t("version")}: {displayVersion})
+            </span>
           </p>
         </aside>
       </footer>
